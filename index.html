@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fami – Bevara din familjs historia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Fami är en plattform där familjer kan spara släktträd, röster, bilder och berättelser – tryggt, privat och enkelt."
+  />
+  <!-- Typsnitt Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Premium Color Palette */
+      --primary: #15803d;       /* Djupare, rikare grön */
+      --primary-dark: #14532d;
+      --primary-light: #dcfce7;
+      --accent: #22c55e;        /* Levande grön för detaljer */
+      --bg-main: #f8fafc;       /* Kall, ren bakgrund */
+      --text-main: #0f172a;     /* Nästan svart för text */
+      --text-muted: #64748b;    /* Mjuk grå för brödtext */
+      --glass-border: rgba(255, 255, 255, 0.6);
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --shadow-soft: 0 20px 40px -10px rgba(0,0,0,0.05);
+      --shadow-glow: 0 20px 40px -10px rgba(22, 163, 74, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #f0fdf4 0%, #f8fafc 50%, #f1f5f9 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- ANIMATIONER --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 9000;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    /* Language Toggle - Premium Pill */
+    .language-toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      user-select: none;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+    }
+
+    .lang-btn--active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      cursor: default;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 110px 0 140px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 5.5vw, 4rem);
+      line-height: 1.05;
+      color: var(--text-main);
+      margin-bottom: 24px;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+
+    /* Gradient text effekt */
+    .hero-title span {
+      background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 36px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px -5px rgba(22, 163, 74, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(rgba(255,255,255,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px -10px rgba(22, 163, 74, 0.5);
+    }
+    
+    .btn-primary:hover::after {
+      opacity: 1;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      padding: 16px 32px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background: rgba(255,255,255,0.8);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.6);
+      padding: 12px 18px;
+      border-radius: 12px;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.8);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-meta strong {
+      color: var(--primary);
+    }
+
+    /* --- VISUAL CARD (PREMIUM 3D LOOK) --- */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .visual-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 32px;
+      padding: 32px;
+      width: 100%;
+      max-width: 420px;
+      /* Lyxig flerskiktsskugga */
+      box-shadow: 
+        0 4px 6px -1px rgba(0, 0, 0, 0.02),
+        0 20px 40px -5px rgba(22, 101, 52, 0.1),
+        inset 0 1px 1px rgba(255,255,255,0.8);
+      transform: rotateY(-6deg) rotateX(4deg);
+      position: relative;
+      animation: hoverFloat 8s ease-in-out infinite;
+      border: 1px solid rgba(255,255,255,0.6);
+      z-index: 2;
+    }
+
+    .visual-bg-blob {
+      position: absolute;
+      top: -25%;
+      right: -25%;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle, #bbf7d0 0%, transparent 65%);
+      z-index: 1;
+      opacity: 0.5;
+      pointer-events: none;
+      filter: blur(60px);
+    }
+
+    .vc-badge {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      background: #ecfdf5;
+      color: #15803d;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #bbf7d0;
+    }
+
+    .vc-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+      margin-top: 8px;
+    }
+
+    .vc-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px; /* Soft square */
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px -5px rgba(0,0,0,0.1);
+    }
+
+    .vc-info h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .vc-info p {
+      font-size: 0.9rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .vc-player {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #f1f5f9;
+    }
+
+    .vc-play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.3);
+      transition: transform 0.2s;
+    }
+    
+    .vc-play-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Pulsande ring runt play */
+    .vc-play-btn::before {
+      content: "";
+      position: absolute;
+      top: -4px; left: -4px; right: -4px; bottom: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      opacity: 0.3;
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .vc-waveform {
+      flex: 1;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bar {
+      width: 5px;
+      background: #cbd5e1;
+      border-radius: 99px;
+      animation: wave 1.4s ease-in-out infinite;
+    }
+    /* Stagger animations */
+    .bar:nth-child(1) { height: 14px; animation-delay: 0.1s; }
+    .bar:nth-child(2) { height: 24px; animation-delay: 0.2s; background: #86efac; }
+    .bar:nth-child(3) { height: 16px; animation-delay: 0.3s; background: #4ade80; }
+    .bar:nth-child(4) { height: 30px; animation-delay: 0.4s; background: #22c55e; }
+    .bar:nth-child(5) { height: 20px; animation-delay: 0.5s; background: #16a34a; }
+    .bar:nth-child(6) { height: 12px; animation-delay: 0.6s; }
+
+    @keyframes hoverFloat {
+      0%, 100% { transform: rotateY(-6deg) rotateX(4deg) translateY(0px); }
+      50% { transform: rotateY(-6deg) rotateX(4deg) translateY(-15px); }
+    }
+    
+    @keyframes wave {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.8); }
+    }
+    
+    @keyframes ping {
+      75%, 100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 120px 0;
+    }
+
+    .section-header {
+      text-align: left;
+      max-width: 700px;
+      margin-bottom: 60px;
+    }
+
+    .section-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--text-main);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .section-sub {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* QUOTE BLOCK */
+    .quote-block {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      margin: 60px 0 100px;
+      background: #fff;
+      padding: 40px;
+      border-radius: 32px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .quote-block::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 6px; height: 100%;
+      background: var(--primary);
+    }
+
+    .quote-img {
+      width: 45%;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 15px 30px -5px rgba(0,0,0,0.1);
+    }
+
+    .quote-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #1e293b;
+      font-style: italic;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px;
+      border: 1px solid #f1f5f9;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1);
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #f0fdf4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--text-main);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .step {
+      padding: 40px 32px;
+      border-radius: 24px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #1e293b;
+      position: relative;
+      box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.3);
+    }
+
+    /* Dekorativ pil */
+    @media (min-width: 900px) {
+      .step:not(:last-child)::after {
+        content: "⟶";
+        position: absolute;
+        right: -30px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.5rem;
+        color: #cbd5e1;
+        opacity: 0.5;
+      }
+    }
+
+    .step-number {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .step-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .step p {
+      font-size: 1rem;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    /* CTA BAND */
+    .cta-band {
+      padding: 140px 0;
+      background: #020617;
+      color: #f1f5f9;
+      margin-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Ambient Glow i bakgrunden */
+    .cta-band::before {
+      content: "";
+      position: absolute;
+      top: -50%; left: -20%; width: 80%; height: 200%;
+      background: radial-gradient(circle, rgba(22, 101, 52, 0.25), transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-title {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+    }
+
+    .cta-text {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .cta-box {
+      background: linear-gradient(145deg, #16a34a, #14532d);
+      border-radius: 32px;
+      padding: 40px;
+      box-shadow: 0 30px 70px -10px rgba(22, 163, 74, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border: 1px solid rgba(255,255,255,0.15);
+      transform: rotate(2deg);
+      transition: transform 0.3s ease;
+    }
+    
+    .cta-box:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .cta-box span {
+      font-size: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      color: #f0fdf4;
+      font-weight: 500;
+    }
+    
+    .cta-box span::before {
+      content: "✓";
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .cta-badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #bbf7d0;
+      background: rgba(0,0,0,0.2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      align-self: flex-start;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    
+    .cta-box .cta-badge::before { content: none; }
+
+    .cta-btn {
+      margin-top: 24px;
+      align-self: flex-start;
+      padding: 18px 36px;
+      border-radius: 999px;
+      border: none;
+      background: #fff;
+      color: #14532d;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px -5px rgba(0,0,0,0.25);
+      transition: all 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px -5px rgba(0,0,0,0.3);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 100px 24px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: #fff;
+      text-align: center;
+    }
+
+    .footer-text {
+      max-width: 600px;
+      margin: 0 auto 20px;
+      line-height: 1.7;
+    }
+
+    .footer-contact a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(22, 101, 52, 0.2);
+    }
+    
+    .footer-contact a:hover {
+      border-color: var(--primary);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+      }
+      
+      .hero-visual {
+        order: -1;
+        perspective: none;
+      }
+      
+      .visual-card {
+        transform: none !important;
+        animation: none;
+        margin: 0 auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+      
+      .quote-block {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+      }
+      
+      .quote-img {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .cards, .steps {
+        grid-template-columns: 1fr;
+      }
+      
+      .step::after { display: none; }
+
+      .cta-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+      }
+      
+      .cta-box {
+        transform: none;
+        align-items: center; /* Centrera text i boxen på mobil */
+      }
+      
+      .cta-btn, .cta-badge, .cta-box span {
+        align-self: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title { font-size: 2.5rem; }
+      .section-title { font-size: 2rem; }
+      .nav-link { display: none; }
+      .language-toggle { margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <a href="#" class="logo">Fami<span>.</span></a>
+       
+        <nav>
+          <a class="nav-link" href="#why" data-i18n="navWhy">Varför Fami</a>
+          <a class="nav-link" href="#how" data-i18n="navHow">Hur det funkar</a>
+          
+          <div class="language-toggle" aria-label="Byt språk">
+            <button type="button" class="lang-btn lang-btn--active" id="btn-sv" onclick="changeLanguage('sv')">SV</button>
+            <button type="button" class="lang-btn" id="btn-en" onclick="changeLanguage('en')">EN</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          
+          <!-- TEXT -->
+          <div class="hero-content reveal active">
+            <h1 class="hero-title" data-i18n="heroTitle">
+              Bevara din familjs historia<br />
+              <span>på riktigt</span>
+            </h1>
+
+            <p class="hero-sub" data-i18n="heroSub">
+              Fami samlar släktträd, röster, bilder och berättelser i ett tryggt, privat
+              arkiv. Det som dina föräldrar delar idag kan dina barn och barnbarn ta del
+              av i framtiden – oavsett var i världen ni bor.
+            </p>
+
+            <div class="hero-actions">
+              <a href="waitlist.html" class="btn-primary" data-i18n="btnWaitlist">Gå med på väntelistan</a>
+              <a href="#why" class="btn-secondary" data-i18n="btnReadMore">
+                Läs mer om varför
+              </a>
+            </div>
+
+            <p class="hero-meta">
+              <span data-i18n="heroMeta">
+                <strong>Founding Families:</strong> de första 100 familjerna får tidig
+                tillgång och möjlighet att påverka hur Fami formas.
+              </span>
+            </p>
+          </div>
+
+          <!-- VISUAL CARD (Med data-i18n taggar för språkbyte) -->
+          <div class="hero-visual reveal delay-200 active">
+            <div class="visual-bg-blob"></div>
+            <div class="visual-card">
+              <!-- Översättningsbar etikett -->
+              <div class="vc-badge" data-i18n="vcBadge">Röstminne</div>
+              
+              <div class="vc-header">
+                <div class="vc-avatar">👴</div>
+                <div class="vc-info">
+                  <!-- Översättningsbar titel och datum -->
+                  <h4 data-i18n="vcTitle">Farfars berättelse</h4>
+                  <p><span data-i18n="vcDate">Inspelat 12 okt, 2024</span></p>
+                </div>
+              </div>
+              
+              <div class="vc-player">
+                <div class="vc-play-btn">▶</div>
+                <div class="vc-waveform">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VARFÖR FAMI -->
+      <section class="section" id="why">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-kicker" data-i18n="whyKicker">Varför Fami behövs</div>
+            <h2 class="section-title" data-i18n="whyTitle">Det som inte sparas, försvinner</h2>
+            <p class="section-sub" data-i18n="whySub">
+              När äldre går bort försvinner ofta språk, historier och erfarenheter.
+              Samtidigt ligger bilder utspridda i mobiler, chattappar och hårddiskar.
+              Fami är ett försök att ge allt detta ett hem.
+            </p>
+          </div>
+
+          <!-- QUOTE BLOCK -->
+          <div class="quote-block reveal">
+            <img src="family-quote.png" alt="Familj tittar på fotoalbum" class="quote-img" onerror="this.style.display='none'" />
+            <blockquote class="quote-text" data-i18n="quoteText">
+              ”Varje familj bär på berättelser värda att bevara.
+              Vi gör det möjligt att samla dem – tryggt, privat och enkelt.”
+            </blockquote>
+          </div>
+
+          <div class="cards">
+            <article class="card reveal delay-100">
+              <div class="card-icon">🧬</div>
+              <h3 data-i18n="card1Title">Släktträd som lever</h3>
+              <p data-i18n="card1Text">
+                Bygg släktträdet tillsammans. Lägg till relationer, årtal och små notiser.
+                Koppla minnen till rätt person så att nya generationer förstår hur alla hänger ihop.
+              </p>
+            </article>
+
+            <article class="card reveal delay-200">
+              <div class="card-icon">🎤</div>
+              <h3 data-i18n="card2Title">Röster, språk & berättelser</h3>
+              <p data-i18n="card2Text">
+                Spela in röster, sånger, ord på olika språk och viktiga livsberättelser.
+                Saker som annars bara finns “i huvudet” får en trygg plats att bo på.
+              </p>
+            </article>
+
+            <article class="card reveal delay-300">
+              <div class="card-icon">🌍</div>
+              <h3 data-i18n="card3Title">För diasporafamiljer</h3>
+              <p data-i18n="card3Text">
+                Många familjer är utspridda över flera länder. Fami är designat med diaspora i fokus –
+                med stöd för flera språk och olika generationers sätt att använda teknik.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HUR DET FUNKAR -->
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-kicker" data-i18n="howKicker">Hur Fami kan fungera</div>
+            <h2 class="section-title" data-i18n="howTitle">Tänk dig ett digitalt vardagsrum</h2>
+            <p class="section-sub" data-i18n="howSub">
+              Fami är fortfarande under utveckling. Visionen är enkel: en trygg, lugn plats där släkten
+              kan bidra med minnen utan att det känns som ännu ett socialt medie-konto.
+            </p>
+          </div>
+
+          <div class="steps">
+            <div class="step reveal delay-100">
+              <div class="step-number" data-i18n="step1Num">Steg 1</div>
+              <div class="step-title" data-i18n="step1Title">Bjud in familjen</div>
+              <p data-i18n="step1Text">
+                Skapa ett familje-arkiv, bjud in släktingar i olika länder och låt alla bidra
+                med det de orkar – en bild här, en röstinspelning där.
+              </p>
+            </div>
+            <div class="step reveal delay-200">
+              <div class="step-number" data-i18n="step2Num">Steg 2</div>
+              <div class="step-title" data-i18n="step2Title">Bygg upp släktträdet</div>
+              <p data-i18n="step2Text">
+                Lägg till personer, relationer och viktiga årtal. Koppla minnen direkt till
+                rätt person eller gren i trädet.
+              </p>
+            </div>
+            <div class="step reveal delay-300">
+              <div class="step-number" data-i18n="step3Num">Steg 3</div>
+              <div class="step-title" data-i18n="step3Title">Bevara för framtiden</div>
+              <p data-i18n="step3Text">
+                Allt sparas på ett ställe. Nya generationer kan upptäcka sin historia – inte bara
+                genom text, utan genom röster, bilder och berättelser.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA BAND -->
+      <section class="cta-band">
+        <div class="cta-inner reveal">
+          <div>
+            <h2 class="cta-title" data-i18n="ctaTitle">Vill du vara med och forma Fami?</h2>
+            <p class="cta-text" data-i18n="ctaText">
+              Jag bygger Fami steg för steg. Genom att gå med på väntelistan blir du en del
+              av resan från början – särskilt om du själv har familj utspridd i flera länder,
+              eller önskar att fler av dina äldres berättelser hade sparats.
+            </p>
+          </div>
+          <div class="cta-box">
+            <span class="cta-badge">Founding Families</span>
+            <span data-i18n="benefit1">Tidig tillgång till prototyper och betaversioner</span>
+            <span data-i18n="benefit2">Möjlighet att ge feedback och påverka</span>
+            <span data-i18n="benefit3">Inbjudan till digitala samtal om familjehistoria</span>
+            <button class="cta-btn" onclick="location.href='waitlist.html'" data-i18n="btnWaitlist">
+              Gå med på väntelistan
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="footer-text" data-i18n="footerText">
+        Fami är just nu i utvecklingsfas. Jag bygger det här steg för steg och delar resan öppet.
+      </p>
+
+      <p class="footer-contact">
+        <span data-i18n="footerContact">Kontakt:</span> <a href="mailto:joinfami@gmail.com">joinfami@gmail.com</a>
+      </p>
+
+      <p style="margin-top: 24px; font-size: 0.8rem; opacity: 0.7;">
+        © Fami Archive
+      </p>
+    </footer>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // SCROLL ANIMATION OBSERVER
+    document.addEventListener('DOMContentLoaded', () => {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Starta på Svenska
+        changeLanguage('sv');
+    });
+
+    // TRANSLATIONS
+    const translations = {
+      sv: {
+        navWhy: "Varför Fami",
+        navHow: "Hur det funkar",
+        heroTitle: "Bevara din familjs historia<br /><span>på riktigt</span>",
+        heroSub: "Fami samlar släktträd, röster, bilder och berättelser i ett tryggt, privat arkiv. Det som dina föräldrar delar idag kan dina barn och barnbarn ta del av i framtiden.",
+        btnWaitlist: "Gå med på väntelistan",
+        btnReadMore: "Läs mer om varför",
+        heroMeta: "<strong>Founding Families:</strong> de första 100 familjerna får tidig tillgång och möjlighet att påverka hur Fami formas.",
+        
+        // Visual Card Texts (SV)
+        vcBadge: "Röstminne",
+        vcTitle: "Farfars berättelse",
+        vcDate: "Inspelat 12 okt, 2024",
+
+        whyKicker: "Varför Fami behövs",
+        whyTitle: "Det som inte sparas, försvinner",
+        whySub: "När äldre går bort försvinner ofta språk, historier och erfarenheter. Samtidigt ligger bilder utspridda i mobiler och chattappar. Fami är ett försök att ge allt detta ett hem.",
+        quoteText: "”Varje familj bär på berättelser värda att bevara. Vi gör det möjligt att samla dem – tryggt, privat och enkelt.”",
+        card1Title: "Släktträd som lever",
+        card1Text: "Bygg släktträdet tillsammans. Koppla minnen till rätt person så att nya generationer förstår hur alla hänger ihop.",
+        card2Title: "Röster, språk & berättelser",
+        card2Text: "Spela in röster, sånger och livsberättelser. Saker som annars bara finns “i huvudet” får en trygg plats att bo på.",
+        card3Title: "För diasporafamiljer",
+        card3Text: "Fami är designat med diaspora i fokus – med stöd för flera språk och olika generationers sätt att använda teknik.",
+        howKicker: "Hur Fami kan fungera",
+        howTitle: "Tänk dig ett digitalt vardagsrum",
+        howSub: "En trygg, lugn plats där släkten kan bidra med minnen utan att det känns som ännu ett socialt medie-konto.",
+        step1Num: "STEG 1",
+        step1Title: "Bjud in familjen",
+        step1Text: "Skapa ett familje-arkiv, bjud in släktingar i olika länder och låt alla bidra med det de orkar.",
+        step2Num: "STEG 2",
+        step2Title: "Bygg upp släktträdet",
+        step2Text: "Lägg till personer, relationer och viktiga årtal. Koppla minnen direkt till rätt person eller gren i trädet.",
+        step3Num: "STEG 3",
+        step3Title: "Bevara för framtiden",
+        step3Text: "Allt sparas på ett ställe. Nya generationer kan upptäcka sin historia genom röster, bilder och berättelser.",
+        ctaTitle: "Vill du vara med och forma Fami?",
+        ctaText: "Jag bygger Fami steg för steg. Bli en del av resan från början – särskilt om du själv har familj utspridd i flera länder.",
+        benefit1: "Tidig tillgång till prototyper och betaversioner",
+        benefit2: "Möjlighet att ge feedback och påverka",
+        benefit3: "Inbjudan till digitala samtal om familjehistoria",
+        footerText: "Fami är just nu i utvecklingsfas. Jag bygger det här steg för steg och delar resan öppet.",
+        footerContact: "Kontakt:"
+      },
+      en: {
+        navWhy: "Why Fami",
+        navHow: "How it works",
+        heroTitle: "Preserve your family history<br /><span>for real</span>",
+        heroSub: "Fami collects family trees, voices, photos, and stories in a safe, private archive. What your parents share today, your grandchildren can experience in the future.",
+        btnWaitlist: "Join the waitlist",
+        btnReadMore: "Read more",
+        heroMeta: "<strong>Founding Families:</strong> The first 100 families get early access and the chance to shape how Fami is built.",
+        
+        // Visual Card Texts (EN)
+        vcBadge: "Voice Memory",
+        vcTitle: "Grandpa's Story",
+        vcDate: "Recorded Oct 12, 2024",
+
+        whyKicker: "Why Fami is needed",
+        whyTitle: "What isn't saved, disappears",
+        whySub: "When elders pass away, languages, stories, and experiences often vanish. Meanwhile, photos are scattered across phones and chat apps. Fami gives all of this a home.",
+        quoteText: "“Every family carries stories worth preserving. We make it possible to collect them – safely, privately, and simply.”",
+        card1Title: "Living Family Trees",
+        card1Text: "Build the tree together. Connect memories to the right person so new generations understand how everyone is connected.",
+        card2Title: "Voices, Languages & Stories",
+        card2Text: "Record voices, songs, and life stories. Things that otherwise only exist “in our heads” get a safe place to live.",
+        card3Title: "For Diaspora Families",
+        card3Text: "Fami is designed with diaspora in focus – supporting multiple languages and how different generations use technology.",
+        howKicker: "How Fami works",
+        howTitle: "Imagine a digital living room",
+        howSub: "A safe, calm place where relatives can contribute memories without it feeling like just another social media account.",
+        step1Num: "STEP 1",
+        step1Title: "Invite the family",
+        step1Text: "Create a family archive, invite relatives in different countries, and let everyone contribute what they can.",
+        step2Num: "STEP 2",
+        step2Title: "Build the tree",
+        step2Text: "Add people, relationships, and important dates. Link memories directly to the right person or branch.",
+        step3Num: "STEP 3",
+        step3Title: "Preserve for the future",
+        step3Text: "Everything is saved in one place. New generations can discover their history through voices, photos, and stories.",
+        ctaTitle: "Want to help shape Fami?",
+        ctaText: "I'm building Fami step by step. Join the journey from the start – especially if your family is spread across multiple countries.",
+        benefit1: "Early access to prototypes and beta versions",
+        benefit2: "Opportunity to give feedback and influence",
+        benefit3: "Invitations to online talks about family history",
+        footerText: "Fami is currently in development. I am building this step by step and sharing the journey openly.",
+        footerContact: "Contact:"
+      }
+    };
+
+    function changeLanguage(lang) {
+      const dict = translations[lang] || translations.sv;
+      document.documentElement.lang = lang === "en" ? "en" : "sv";
+
+      // Uppdatera texter
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Uppdatera knappar
+      document.getElementById('btn-sv').className = lang === 'sv' ? 'lang-btn lang-btn--active' : 'lang-btn';
+      document.getElementById('btn-en').className = lang === 'en' ? 'lang-btn lang-btn--active' : 'lang-btn';
+    }
+  </script>
+</body>
+</html>
